@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/.well-known/ai-catalog.json",
+      "destination": "/.well-known/ard.json",
+      "permanent": true
+    }
+  ]
+}
