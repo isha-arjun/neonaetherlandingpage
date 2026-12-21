@@ -32,12 +32,41 @@
 <div class="release-countdown" aria-label="Target launch countdown. February 10, 2027 is a target date and may change.">
   <div class="count-label">Target launch<br>Feb 10, 2027</div>
   <div class="count-units">
-    <div class="count-unit"><strong id="release-days">---</strong><span>Days</span></div>
-    <div class="count-unit"><strong id="release-hours">--</strong><span>Hours</span></div>
-    <div class="count-unit"><strong id="release-minutes">--</strong><span>Mins</span></div>
-    <div class="count-unit"><strong id="release-seconds">--</strong><span>Secs</span></div>
+    <div class="count-unit"><strong id="release-days">50</strong><span>Days</span></div>
+    <div class="count-unit"><strong id="release-hours">04</strong><span>Hours</span></div>
+    <div class="count-unit"><strong id="release-minutes">41</strong><span>Mins</span></div>
+    <div class="count-unit"><strong id="release-seconds">51</strong><span>Secs</span></div>
   </div>
-</div></div></div><div class="scroll">SCROLL TO EXPLORE</div></section>
+</div></div><script>
+(function(){
+  const target = new Date(2027, 1, 10, 0, 0, 0).getTime();
+  const fields = {
+    days: document.getElementById('release-days'),
+    hours: document.getElementById('release-hours'),
+    minutes: document.getElementById('release-minutes'),
+    seconds: document.getElementById('release-seconds')
+  };
+  function updateReleaseCountdown(){
+    let remaining = Math.max(0, target - Date.now());
+    const days = Math.floor(remaining / 86400000);
+    remaining %= 86400000;
+    const hours = Math.floor(remaining / 3600000);
+    remaining %= 3600000;
+    const minutes = Math.floor(remaining / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    fields.days.textContent = String(days);
+    fields.hours.textContent = String(hours).padStart(2, '0');
+    fields.minutes.textContent = String(minutes).padStart(2, '0');
+    fields.seconds.textContent = String(seconds).padStart(2, '0');
+    if (target <= Date.now()) {
+      document.querySelector('.release-countdown .count-label').innerHTML = 'Target date reached<br>Check official updates';
+    }
+  }
+  updateReleaseCountdown();
+  setInterval(updateReleaseCountdown, 1000);
+})();
+</script>
+</div><div class="scroll">SCROLL TO EXPLORE</div></section>
 <section class="section" id="story"><div class="wrap intro reveal"><div><div class="eyebrow">01 / The journey begins</div><h2>A doorway into the unknown.</h2><p class="lead">Andrew is an ordinary human from Earth. When he discovers a mysterious portal in his home, he is transported to Aethelgard — a radiant planet illuminated by multiple suns, with striking architecture and a strict system of rule.</p><p class="lead">As an outsider in an unfamiliar society, Andrew must navigate new places, dangerous encounters, and the people who shape his journey. The deeper mysteries are best discovered in the game.</p><div class="pills"><span class="pill">2D SIDE-SCROLLING</span><span class="pill">SCI-FI STORY</span><span class="pill">16-BIT PIXEL ART</span></div></div><div class="art"><img src="assets/lucid-origin_16-bit_pixel_art_side_scrolling_background._A_radiant_blindingly_bright_sci-fi_a-0__1__1002f654.jpg" alt="Radiant science-fiction architecture on Aethelgard" loading="lazy"><label>AETHELGARD // FIRST WORLD ENCOUNTERED</label></div></div></section>
 <section class="section" id="worlds"><div class="wrap"><div class="section-head"><div class="eyebrow">02 / Field archive</div><h2>Places along the journey.</h2><p class="lead">Explore a selection of locations connected to Andrew’s journey. Select a location to open its field notes.</p></div><div class="worldgrid"><button type="button" class="world" data-title="The City" data-desc="Radiant streets and striking architecture introduce Andrew to Aethelgard." data-img="assets/lucid-origin_16-bit_pixel_art_side-scrolling_background._Streets_of_a_high-tech_white_and_gol-0__1__cf8f38a0.jpg"><img src="assets/lucid-origin_16-bit_pixel_art_side-scrolling_background._Streets_of_a_high-tech_white_and_gol-0__1__cf8f38a0.jpg" alt="The City environment artwork" loading="lazy"><span><small>LOCATION FILE</small><b>The City</b><i>Open field notes ↗</i></span></button><button type="button" class="world" data-title="The Prison" data-desc="A high-security environment within Aethelgard’s strict system of authority." data-img="assets/lucid-origin_16-bit_pixel_art_side_scrolling_background._Interior_of_a_grim_high-security_sci-0__1__6acec82e.jpg"><img src="assets/lucid-origin_16-bit_pixel_art_side_scrolling_background._Interior_of_a_grim_high-security_sci-0__1__6acec82e.jpg" alt="The Prison environment artwork" loading="lazy"><span><small>LOCATION FILE</small><b>The Prison</b><i>Open field notes ↗</i></span></button><button type="button" class="world" data-title="The Mainland" data-desc="A wider region of Aethelgard beyond the city." data-img="assets/lucid-origin_16-bit_pixel_art_side_scrolling_background._Alien_wilderness_landscape_outside_t-0__1__5279ac56.jpg"><img src="assets/lucid-origin_16-bit_pixel_art_side_scrolling_background._Alien_wilderness_landscape_outside_t-0__1__5279ac56.jpg" alt="The Mainland environment artwork" loading="lazy"><span><small>LOCATION FILE</small><b>The Mainland</b><i>Open field notes ↗</i></span></button><button type="button" class="world" data-title="The Wastes" data-desc="A harsher environment within the world Andrew must navigate." data-img="assets/lucid-origin_16-bit_pixel_art_side_scrolling_background._Industrial_prison_workshop_and_furna-0__1__86be7e64.jpg"><img src="assets/lucid-origin_16-bit_pixel_art_side_scrolling_background._Industrial_prison_workshop_and_furna-0__1__86be7e64.jpg" alt="The Wastes environment artwork" loading="lazy"><span><small>LOCATION FILE</small><b>The Wastes</b><i>Open field notes ↗</i></span></button><button type="button" class="world" data-title="The Frontier" data-desc="A remote settlement on the edge of the known route." data-img="assets/gpt-image-2_16-bit_pixel_art_side_scrolling_background._A_quiet_dusty_alien_border_town_at_t-0_8e9113a9.jpg"><img src="assets/gpt-image-2_16-bit_pixel_art_side_scrolling_background._A_quiet_dusty_alien_border_town_at_t-0_8e9113a9.jpg" alt="The Frontier environment artwork" loading="lazy"><span><small>LOCATION FILE</small><b>The Frontier</b><i>Open field notes ↗</i></span></button><button type="button" class="world" data-title="The Royal Palace" data-desc="The seat of Queen Vespera’s rule." data-img="assets/lucid-origin_16-bit_pixel_art_side_scrolling_background._Exterior_and_courtyard_of_a_massive_-0__1__8ad482b9.jpg"><img src="assets/lucid-origin_16-bit_pixel_art_side_scrolling_background._Exterior_and_courtyard_of_a_massive_-0__1__8ad482b9.jpg" alt="The Royal Palace environment artwork" loading="lazy"><span><small>LOCATION FILE</small><b>The Royal Palace</b><i>Open field notes ↗</i></span></button></div></div></section>
 <section class="section chars" id="characters"><div class="wrap"><div class="section-head"><div class="eyebrow">03 / Character index</div><h2>People of Aethelgard.</h2><p class="lead">Meet some of the characters Andrew encounters. These spoiler-light profiles focus on their established roles — not their secrets or later story outcomes.</p></div><div class="chargrid"><button type="button" class="char" data-title="Andrew" data-role="HUMAN · PROTAGONIST" data-desc="An ordinary human from Earth whose discovery of a mysterious portal takes him to Aethelgard."><small>PERSONNEL FILE // 01</small><b>Andrew</b><span>HUMAN · PROTAGONIST</span><i>View dossier ↗</i></button><button type="button" class="char" data-title="Nyx" data-role="NOVARI · ASSASSIN &amp; REBEL" data-desc="A resourceful member of the Novari, a clan of assassins hunted by Aethelgard’s guards."><small>PERSONNEL FILE // 02</small><b>Nyx</b><span>NOVARI · ASSASSIN &amp; REBEL</span><i>View dossier ↗</i></button><button type="button" class="char" data-title="Valtor" data-role="HIGH-RANKING MILITARY COMMANDER" data-desc="A stoic, disciplined commander who represents Aethelgard’s military authority."><small>PERSONNEL FILE // 03</small><b>Valtor</b><span>HIGH-RANKING MILITARY COMMANDER</span><i>View dossier ↗</i></button><button type="button" class="char" data-title="Solan" data-role="GUIDE &amp; ALLY" data-desc="An observant guide who knows the route toward the Royal Palace."><small>PERSONNEL FILE // 04</small><b>Solan</b><span>GUIDE &amp; ALLY</span><i>View dossier ↗</i></button><button type="button" class="char" data-title="Tyro" data-role="TELEPATH · ALLY" data-desc="A telepath who can perceive other people’s thoughts and offers help to Andrew’s group."><small>PERSONNEL FILE // 05</small><b>Tyro</b><span>TELEPATH · ALLY</span><i>View dossier ↗</i></button><button type="button" class="char" data-title="Raya" data-role="MOUNTAIN SENTRY · ROYAL PROTECTOR" data-desc="A nimble sentry who patrols the high mountain perimeter near the Royal Palace."><small>PERSONNEL FILE // 06</small><b>Raya</b><span>MOUNTAIN SENTRY · ROYAL PROTECTOR</span><i>View dossier ↗</i></button><button type="button" class="char" data-title="Queen Vespera" data-role="RULER OF AETHELGARD" data-desc="The ruler whose authority shapes the planet’s strict system of order."><small>PERSONNEL FILE // 07</small><b>Queen Vespera</b><span>RULER OF AETHELGARD</span><i>View dossier ↗</i></button></div><p class="small">Character artwork was not included in the supplied asset package for this build, so this index uses interactive dossiers rather than invented portraits.</p></div></section>
@@ -74,35 +103,6 @@ const modal=$('#modal'),mi=$('#mi');let returnFocus=null;function open(t,d,img,k
 document.querySelectorAll('.world').forEach(b=>b.addEventListener('click',()=>open(b.dataset.title,b.dataset.desc,b.dataset.img,'AETHELGARD // LOCATION FILE')));document.querySelectorAll('.char').forEach(b=>b.addEventListener('click',()=>open(b.dataset.title,b.dataset.desc,null,b.dataset.role)));
 if('IntersectionObserver'in window){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ob.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>ob.observe(e))}else document.querySelectorAll('.reveal').forEach(e=>e.classList.add('on'));
 const form=$('#waitlist-form'),status=$('#formstatus'),submit=$('#submit');form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity()||submit.disabled)return;submit.disabled=true;submit.textContent='SENDING…';status.textContent='';try{let r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});if(!r.ok)throw Error('Submission failed');status.textContent='TRANSMISSION RECEIVED. You’re on the waitlist.';track('waitlist_submit',{method:'netlify_form'});form.reset()}catch(err){status.textContent='Could not submit right now. Please check your connection and try again.';status.style.color='#fca5a5'}finally{submit.disabled=false;submit.textContent='Join waitlist ↗'}});
-</script>
-<script>
-(function(){
-  const target = new Date(2027, 1, 10, 0, 0, 0).getTime();
-  const fields = {
-    days: document.getElementById('release-days'),
-    hours: document.getElementById('release-hours'),
-    minutes: document.getElementById('release-minutes'),
-    seconds: document.getElementById('release-seconds')
-  };
-  function updateReleaseCountdown(){
-    let remaining = Math.max(0, target - Date.now());
-    const days = Math.floor(remaining / 86400000);
-    remaining %= 86400000;
-    const hours = Math.floor(remaining / 3600000);
-    remaining %= 3600000;
-    const minutes = Math.floor(remaining / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-    fields.days.textContent = String(days);
-    fields.hours.textContent = String(hours).padStart(2, '0');
-    fields.minutes.textContent = String(minutes).padStart(2, '0');
-    fields.seconds.textContent = String(seconds).padStart(2, '0');
-    if (target <= Date.now()) {
-      document.querySelector('.release-countdown .count-label').innerHTML = 'Target date reached<br>Check official updates';
-    }
-  }
-  updateReleaseCountdown();
-  setInterval(updateReleaseCountdown, 1000);
-})();
 </script>
 
 <script src="/webmcp.js" defer></script>
